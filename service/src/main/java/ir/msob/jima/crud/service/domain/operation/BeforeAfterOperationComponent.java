@@ -260,7 +260,6 @@ public class BeforeAfterOperationComponent {
      *
      * @param dto                    The DTO of the deleted records.
      * @param criteria               The criteria used for deleting records.
-     * @param dtoClass               The class of DTO used.
      * @param user                   A user associated with the operation.
      * @param beforeAfterDomainInfos A collection of BaseBeforeAfterDomainOperation instances.
      * @throws DomainNotFoundException If the domain is not found.
@@ -269,7 +268,7 @@ public class BeforeAfterOperationComponent {
     public <ID extends Comparable<ID> & Serializable,
             USER extends BaseUser,
             DTO extends BaseDto<ID>,
-            C extends BaseCriteria<ID>> Mono<@NonNull Void> afterDelete(DTO dto, C criteria, Class<DTO> dtoClass, USER user, List<BaseBeforeAfterDomainOperation<ID, USER, DTO, C>> beforeAfterDomainInfos) throws DomainNotFoundException, BadRequestException {
+            C extends BaseCriteria<ID>> Mono<@NonNull Void> afterDelete(DTO dto, C criteria, USER user, List<BaseBeforeAfterDomainOperation<ID, USER, DTO, C>> beforeAfterDomainInfos) throws DomainNotFoundException, BadRequestException {
         return Flux.concat(
                 Flux.fromIterable(
                         beforeAfterOperations == null ? List.of() : beforeAfterOperations

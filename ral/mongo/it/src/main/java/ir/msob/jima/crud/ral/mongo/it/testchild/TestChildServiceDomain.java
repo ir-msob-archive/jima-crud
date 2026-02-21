@@ -11,7 +11,6 @@ import ir.msob.jima.crud.service.domain.operation.BeforeAfterOperationComponent;
 import org.modelmapper.ModelMapper;
 import org.springframework.stereotype.Service;
 
-import java.util.Collection;
 import java.util.Collections;
 import java.util.List;
 
