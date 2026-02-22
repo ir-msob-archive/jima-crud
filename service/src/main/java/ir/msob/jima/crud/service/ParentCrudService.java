@@ -10,11 +10,11 @@ import ir.msob.jima.core.commons.exception.badrequest.BadRequestException;
 import ir.msob.jima.core.commons.exception.domainnotfound.DomainNotFoundException;
 import ir.msob.jima.core.commons.exception.validation.ValidationException;
 import ir.msob.jima.core.commons.operation.BaseBeforeAfterDomainOperation;
+import ir.msob.jima.core.commons.safemodify.IdempotencyKeyUtil;
 import ir.msob.jima.core.commons.safemodify.SafeSave;
 import ir.msob.jima.core.commons.security.BaseUser;
 import ir.msob.jima.core.commons.service.BaseService;
 import ir.msob.jima.core.commons.util.CriteriaUtil;
-import ir.msob.jima.core.commons.util.DtoUtil;
 import ir.msob.jima.crud.commons.domain.BaseDomainCrudRepository;
 import ir.msob.jima.crud.service.domain.operation.BeforeAfterOperationComponent;
 import jakarta.validation.Valid;
@@ -55,7 +55,7 @@ public interface ParentCrudService<
         extends BaseService<ID, USER, D, DTO, C, R> {
 
     // ---------------------------
-    // CRUD entry points (clean & readable)
+    // CRUD entry points
     // ---------------------------
 
     /**
@@ -200,8 +200,8 @@ public interface ParentCrudService<
 
     private Mono<@NonNull DTO> safeSave(DTO dto, USER user) {
         if (SafeSave.info.hasAnnotation(getDtoClass())) {
-            String uniqueFieldValue = DtoUtil.uniqueField(getDtoClass(), dto);
-            C criteria = CriteriaUtil.uniqueCriteria(getCriteriaClass(), uniqueFieldValue);
+            String idempotencyKey = IdempotencyKeyUtil.idempotencyKey(getDtoClass(), dto);
+            C criteria = CriteriaUtil.uniqueCriteria(getCriteriaClass(), idempotencyKey);
             return this.doGetOne(criteria, user);
         }
         return Mono.empty();
@@ -216,14 +216,14 @@ public interface ParentCrudService<
                 .flatMap(updatedDto -> afterUpdate(previousDto, updatedDto, user).thenReturn(updatedDto));
     }
 
+    // ---------------------------
+    // Helper wrappers: keep blocking off the event-loop & simplify main flows
+    // ---------------------------
+
     default Mono<@NonNull DTO> doUpdate(@Valid DTO dto, USER user) {
         return doGetOne(CriteriaUtil.idCriteria(getCriteriaClass(), dto.getId()), user)
                 .flatMap(previousDto -> this.doUpdate(previousDto, dto, user));
     }
-
-    // ---------------------------
-    // Helper wrappers: keep blocking off the event-loop & simplify main flows
-    // ---------------------------
 
     default Mono<@NonNull Collection<DTO>> doUpdateMany(Collection<DTO> previousDtos, Collection<@Valid DTO> dtos, USER user) {
         return Flux.fromIterable(dtos)
@@ -244,13 +244,6 @@ public interface ParentCrudService<
      */
     private Mono<D> toDomainAsync(DTO dto, USER user) {
         return Mono.fromCallable(() -> toDomain(dto, user)).subscribeOn(Schedulers.boundedElastic());
-    }
-
-    /**
-     * Apply patch to a collection off the event-loop.
-     */
-    private Mono<Collection<DTO>> applyJsonPatchAsync(Collection<DTO> dtos, JsonPatch patch, ObjectMapper mapper) {
-        return runBlocking(() -> applyJsonPatch(dtos, patch, mapper));
     }
 
     /**
@@ -310,14 +303,14 @@ public interface ParentCrudService<
     // JSON patch helpers (unchanged behavior but callable from async wrappers)
     // ---------------------------
 
-    default Collection<DTO> applyJsonPatch(Collection<DTO> dtos, JsonPatch jsonPatch, ObjectMapper objectMapper) {
+    private Collection<DTO> applyJsonPatch(Collection<DTO> dtos, JsonPatch jsonPatch, ObjectMapper objectMapper) {
         return dtos.stream()
                 .map(dto -> applyJsonPatch(jsonPatch, dto, objectMapper))
                 .toList();
     }
 
     @SneakyThrows
-    default DTO applyJsonPatch(JsonPatch jsonPatch, DTO dto, ObjectMapper objectMapper) {
+    private DTO applyJsonPatch(JsonPatch jsonPatch, DTO dto, ObjectMapper objectMapper) {
         JsonNode patched = jsonPatch.apply(objectMapper.convertValue(dto, JsonNode.class));
         return (DTO) objectMapper.treeToValue(patched, dto.getClass());
     }
@@ -332,7 +325,7 @@ public interface ParentCrudService<
 
     ObjectMapper getObjectMapper();
 
-    default Collection<ID> prepareIds(Collection<DTO> domains) {
+    private Collection<ID> prepareIds(Collection<DTO> domains) {
         return domains.stream().map(BaseDto::getId).toList();
     }
 }
