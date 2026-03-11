@@ -14,7 +14,7 @@ import ir.msob.jima.core.commons.operation.OperationsStatus;
 import ir.msob.jima.core.commons.scope.Scope;
 import ir.msob.jima.core.commons.security.BaseUser;
 import ir.msob.jima.core.commons.shared.ModelType;
-import ir.msob.jima.crud.api.kafka.client.ChannelUtil;
+import ir.msob.jima.core.commons.channel.ChannelUtil;
 import ir.msob.jima.crud.api.kafka.service.domain.ParentDomainCrudKafkaListener;
 import ir.msob.jima.crud.commons.domain.BaseDomainCrudRepository;
 import ir.msob.jima.crud.service.domain.BaseDomainCrudService;

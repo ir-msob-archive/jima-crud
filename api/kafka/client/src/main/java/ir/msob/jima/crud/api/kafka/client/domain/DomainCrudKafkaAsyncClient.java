@@ -10,7 +10,7 @@ import ir.msob.jima.core.commons.methodstats.MethodStats;
 import ir.msob.jima.core.commons.operation.Operations;
 import ir.msob.jima.core.commons.security.BaseUser;
 import ir.msob.jima.core.commons.shared.ModelType;
-import ir.msob.jima.crud.api.kafka.client.ChannelUtil;
+import ir.msob.jima.core.commons.channel.ChannelUtil;
 import ir.msob.jima.crud.client.BaseCrudAsyncClient;
 import lombok.RequiredArgsConstructor;
 import lombok.SneakyThrows;

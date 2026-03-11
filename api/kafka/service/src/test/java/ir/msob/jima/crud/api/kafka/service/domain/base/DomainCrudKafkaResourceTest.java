@@ -10,7 +10,7 @@ import ir.msob.jima.core.it.criteria.ProjectCriteria;
 import ir.msob.jima.core.it.domain.ProjectDomain;
 import ir.msob.jima.core.it.dto.ProjectDto;
 import ir.msob.jima.core.it.security.ProjectUser;
-import ir.msob.jima.crud.api.kafka.client.ChannelUtil;
+import ir.msob.jima.core.commons.channel.ChannelUtil;
 import ir.msob.jima.crud.api.kafka.test.domain.BaseDomainCrudKafkaListenerTest;
 import ir.msob.jima.crud.ral.mongo.it.base.DomainCrudDataProvider;
 import ir.msob.jima.crud.ral.mongo.it.base.DomainCrudService;

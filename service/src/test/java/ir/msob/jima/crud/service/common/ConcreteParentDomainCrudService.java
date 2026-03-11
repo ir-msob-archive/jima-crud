@@ -10,7 +10,7 @@ import ir.msob.jima.crud.commons.domain.BaseDomainCrudRepository;
 import ir.msob.jima.crud.service.domain.ParentDomainCrudService;
 import ir.msob.jima.crud.service.domain.operation.BeforeAfterOperationComponent;
 
-import java.util.Collection;
+import java.util.List;
 
 public class ConcreteParentDomainCrudService implements
         ParentDomainCrudService<String,
@@ -42,7 +42,7 @@ public class ConcreteParentDomainCrudService implements
     }
 
     @Override
-    public Collection<BaseBeforeAfterDomainOperation<String, BaseUser, SampleDto<String>, SampleCriteria<String>>> getBeforeAfterDomainOperations() {
+    public List<BaseBeforeAfterDomainOperation<String, BaseUser, SampleDto<String>, SampleCriteria<String>>> getBeforeAfterDomainOperations() {
         return null;
     }
 

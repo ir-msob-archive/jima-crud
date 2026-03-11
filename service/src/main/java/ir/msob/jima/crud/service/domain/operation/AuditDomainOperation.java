@@ -9,7 +9,9 @@ import ir.msob.jima.core.commons.exception.badrequest.BadRequestException;
 import ir.msob.jima.core.commons.exception.domainnotfound.DomainNotFoundException;
 import ir.msob.jima.core.commons.operation.BaseBeforeAfterOperation;
 import ir.msob.jima.core.commons.security.BaseUser;
+import org.jspecify.annotations.NonNull;
 import org.springframework.stereotype.Component;
+import reactor.core.publisher.Mono;
 
 import java.io.Serializable;
 import java.time.Instant;
@@ -21,15 +23,15 @@ import java.util.Date;
 @Component
 public class AuditDomainOperation implements BaseBeforeAfterOperation {
     @Override
-    public <ID extends Comparable<ID> & Serializable, USER extends BaseUser, DTO extends BaseDto<ID>> void beforeUpdate(DTO previousDto, DTO dto, USER user) throws DomainNotFoundException, BadRequestException {
+    public <ID extends Comparable<ID> & Serializable, USER extends BaseUser, DTO extends BaseDto<ID>> Mono<@NonNull Void> beforeUpdate(DTO previousDto, DTO dto, USER user) throws DomainNotFoundException, BadRequestException {
         addAudit(dto, AuditDomainActionType.UPDATE, user);
-        BaseBeforeAfterOperation.super.beforeUpdate(previousDto, dto, user);
+        return BaseBeforeAfterOperation.super.beforeUpdate(previousDto, dto, user);
     }
 
     @Override
-    public <ID extends Comparable<ID> & Serializable, USER extends BaseUser, DTO extends BaseDto<ID>> void beforeSave(DTO dto, USER user) throws DomainNotFoundException, BadRequestException {
+    public <ID extends Comparable<ID> & Serializable, USER extends BaseUser, DTO extends BaseDto<ID>> Mono<@NonNull Void> beforeSave(DTO dto, USER user) throws DomainNotFoundException, BadRequestException {
         addAudit(dto, AuditDomainActionType.CREATE, user);
-        BaseBeforeAfterOperation.super.beforeSave(dto, user);
+        return BaseBeforeAfterOperation.super.beforeSave(dto, user);
     }
 
 
