@@ -50,11 +50,11 @@ public class BeforeAfterOperationComponent {
         return Flux.concat(
                 Flux.fromIterable(
                         beforeAfterOperations == null ? List.of() : beforeAfterOperations
-                ).map(op -> op.beforeCount(criteria, user)),
+                ).concatMap(op -> op.beforeCount(criteria, user)),
 
                 Flux.fromIterable(
                         beforeAfterDomainInfos == null ? List.of() : beforeAfterDomainInfos
-                ).map(op -> op.beforeCount(criteria, user))
+                ).concatMap(op -> op.beforeCount(criteria, user))
         ).then();
     }
 
@@ -74,11 +74,11 @@ public class BeforeAfterOperationComponent {
         return Flux.concat(
                 Flux.fromIterable(
                         beforeAfterOperations == null ? List.of() : beforeAfterOperations
-                ).map(op -> op.afterCount(criteria, user)),
+                ).concatMap(op -> op.afterCount(criteria, user)),
 
                 Flux.fromIterable(
                         beforeAfterDomainInfos == null ? List.of() : beforeAfterDomainInfos
-                ).map(op -> op.afterCount(criteria, user))
+                ).concatMap(op -> op.afterCount(criteria, user))
         ).then();
     }
 
@@ -98,11 +98,11 @@ public class BeforeAfterOperationComponent {
         return Flux.concat(
                 Flux.fromIterable(
                         beforeAfterOperations == null ? List.of() : beforeAfterOperations
-                ).map(op -> op.beforeGet(criteria, user)),
+                ).concatMap(op -> op.beforeGet(criteria, user)),
 
                 Flux.fromIterable(
                         beforeAfterDomainInfos == null ? List.of() : beforeAfterDomainInfos
-                ).map(op -> op.beforeGet(criteria, user))
+                ).concatMap(op -> op.beforeGet(criteria, user))
         ).then();
     }
 
@@ -124,11 +124,11 @@ public class BeforeAfterOperationComponent {
         return Flux.concat(
                 Flux.fromIterable(
                         beforeAfterOperations == null ? List.of() : beforeAfterOperations
-                ).map(op -> op.afterGet(ids, dtos, criteria, user)),
+                ).concatMap(op -> op.afterGet(ids, dtos, criteria, user)),
 
                 Flux.fromIterable(
                         beforeAfterDomainInfos == null ? List.of() : beforeAfterDomainInfos
-                ).map(op -> op.afterGet(ids, dtos, criteria, user))
+                ).concatMap(op -> op.afterGet(ids, dtos, criteria, user))
         ).then();
     }
 
@@ -148,11 +148,11 @@ public class BeforeAfterOperationComponent {
         return Flux.concat(
                 Flux.fromIterable(
                         beforeAfterOperations == null ? List.of() : beforeAfterOperations
-                ).map(op -> op.beforeSave(dto, user)),
+                ).concatMap(op -> op.beforeSave(dto, user)),
 
                 Flux.fromIterable(
                         beforeAfterDomainInfos == null ? List.of() : beforeAfterDomainInfos
-                ).map(op -> op.beforeSave(dto, user))
+                ).concatMap(op -> op.beforeSave(dto, user))
         ).then();
     }
 
@@ -173,11 +173,11 @@ public class BeforeAfterOperationComponent {
         return Flux.concat(
                 Flux.fromIterable(
                         beforeAfterOperations == null ? List.of() : beforeAfterOperations
-                ).map(op -> op.afterSave(dto, savedDto, user)),
+                ).concatMap(op -> op.afterSave(dto, savedDto, user)),
 
                 Flux.fromIterable(
                         beforeAfterDomainInfos == null ? List.of() : beforeAfterDomainInfos
-                ).map(op -> op.afterSave(dto, savedDto, user))
+                ).concatMap(op -> op.afterSave(dto, savedDto, user))
         ).then();
     }
 
@@ -198,11 +198,11 @@ public class BeforeAfterOperationComponent {
         return Flux.concat(
                 Flux.fromIterable(
                         beforeAfterOperations == null ? List.of() : beforeAfterOperations
-                ).map(op -> op.beforeUpdate(previousDto, dto, user)),
+                ).concatMap(op -> op.beforeUpdate(previousDto, dto, user)),
 
                 Flux.fromIterable(
                         beforeAfterDomainInfos == null ? List.of() : beforeAfterDomainInfos
-                ).map(op -> op.beforeUpdate(previousDto, dto, user))
+                ).concatMap(op -> op.beforeUpdate(previousDto, dto, user))
         ).then();
     }
 
@@ -223,11 +223,11 @@ public class BeforeAfterOperationComponent {
         return Flux.concat(
                 Flux.fromIterable(
                         beforeAfterOperations == null ? List.of() : beforeAfterOperations
-                ).map(op -> op.afterUpdate(dto, updatedDto, user)),
+                ).concatMap(op -> op.afterUpdate(dto, updatedDto, user)),
 
                 Flux.fromIterable(
                         beforeAfterDomainInfos == null ? List.of() : beforeAfterDomainInfos
-                ).map(op -> op.afterUpdate(dto, updatedDto, user))
+                ).concatMap(op -> op.afterUpdate(dto, updatedDto, user))
         ).then();
     }
 
@@ -247,11 +247,11 @@ public class BeforeAfterOperationComponent {
         return Flux.concat(
                 Flux.fromIterable(
                         beforeAfterOperations == null ? List.of() : beforeAfterOperations
-                ).map(op -> op.beforeDelete(criteria, user)),
+                ).concatMap(op -> op.beforeDelete(criteria, user)),
 
                 Flux.fromIterable(
                         beforeAfterDomainInfos == null ? List.of() : beforeAfterDomainInfos
-                ).map(op -> op.beforeDelete(criteria, user))
+                ).concatMap(op -> op.beforeDelete(criteria, user))
         ).then();
     }
 
@@ -272,11 +272,11 @@ public class BeforeAfterOperationComponent {
         return Flux.concat(
                 Flux.fromIterable(
                         beforeAfterOperations == null ? List.of() : beforeAfterOperations
-                ).map(op -> op.afterDelete(dto, criteria, user)),
+                ).concatMap(op -> op.afterDelete(dto, criteria, user)),
 
                 Flux.fromIterable(
                         beforeAfterDomainInfos == null ? List.of() : beforeAfterDomainInfos
-                ).map(op -> op.afterDelete(dto, criteria, user))
+                ).concatMap(op -> op.afterDelete(dto, criteria, user))
         ).then();
     }
 }
