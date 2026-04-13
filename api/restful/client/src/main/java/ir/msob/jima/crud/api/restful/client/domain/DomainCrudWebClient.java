@@ -456,7 +456,7 @@ public class DomainCrudWebClient implements BaseCrudClient, BaseWebClient {
                 .map(res -> {
                     PageDto<Object> page = objectMapper.convertValue(res, PageDto.class);
                     List<DTO> dtos = page.getContent().stream().map(r -> objectMapper.convertValue(r, dtoClass)).toList();
-                    return PageDto.from(new PageImpl<>(dtos));
+                    return PageDto.from(new PageImpl<>(dtos, page.getPageable(), page.getTotalElements()));
                 });
     }
 
@@ -554,7 +554,7 @@ public class DomainCrudWebClient implements BaseCrudClient, BaseWebClient {
      * @param user    The user performing the operation.
      */
     @SneakyThrows
-    public <ID extends Comparable<ID> & Serializable, USER extends BaseUser> void setDefaultHeaders(HttpHeaders builder, USER user) {
+    public <USER extends BaseUser> void setDefaultHeaders(HttpHeaders builder, USER user) {
         builder.setContentType(MediaType.APPLICATION_JSON);
         setUserInfo(builder, user);
     }
